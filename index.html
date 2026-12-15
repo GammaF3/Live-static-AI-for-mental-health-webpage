@@ -6,221 +6,346 @@
 <title>Margin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #fdf8ec;
-    --ink: #2b2622;
-    --ink-soft: #7a7066;
-    --yellow: #ffd96b;
-    --pink: #ff9eb0;
-    --blue: #9ad4f5;
-    --white: #fffdf7;
-    --head: "Gochi Hand", "Chalkboard SE", "Comic Sans MS", cursive;
-    --body: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
-    --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
-    --wobble2: 18px 255px 18px 225px / 225px 18px 255px 18px;
+    --navy: #1e2a5a;
+    --sky: #6ec6ff;
+    --cream: #fff8e1;
+    --red: #ff4b4b;
+    --yellow: #ffd23f;
+    --orange: #ff9f1c;
+    --green: #3fbf4f;
+    --blue: #3b82f6;
+    --purple: #8e6bff;
+    --pink: #ff8fb1;
+    --font: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    --paper-shadow: 0 6px 0 rgba(30, 42, 90, 0.28);
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 19px;
+    background-color: var(--sky);
+    background-image: repeating-linear-gradient(90deg, transparent 0 70px, rgba(255, 255, 255, 0.16) 70px 140px);
+    color: var(--navy);
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: 18px;
     line-height: 1.45;
+    overflow: hidden;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.1;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   button, input, textarea { font: inherit; color: inherit; }
   [hidden] { display: none !important; }
 
-  .sketch { position: relative; isolation: isolate; }
-  .sketch::before {
-    content: "";
+  #stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .cloud {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--fill, var(--white));
-    border: 2.5px solid var(--ink);
-    border-radius: var(--wobble);
-    box-shadow: 4px 4px 0 var(--ink);
-    filter: url(#rough);
-    transition: box-shadow .12s;
+    left: 0;
+    filter: drop-shadow(0 8px 0 rgba(30, 42, 90, 0.18));
+    animation: drift linear infinite;
+  }
+  .cloud.c1 { top: 8%;  width: 190px; animation-duration: 90s;  animation-delay: -30s; }
+  .cloud.c2 { top: 22%; width: 130px; animation-duration: 70s;  animation-delay: -55s; }
+  .cloud.c3 { top: 4%;  width: 150px; animation-duration: 110s; animation-delay: -80s; }
+  .cloud.c4 { top: 34%; width: 110px; animation-duration: 80s;  animation-delay: -10s; }
+  @keyframes drift {
+    from { transform: translateX(-260px); }
+    to   { transform: translateX(calc(100vw + 260px)); }
+  }
+  .deco-star {
+    position: absolute;
+    width: 34px;
+    filter: drop-shadow(0 4px 0 rgba(30, 42, 90, 0.2));
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(12deg) scale(1.15); }
+  }
+  .hill {
+    position: absolute;
+    border-radius: 50%;
+    border: 4px solid var(--navy);
+    box-shadow: 0 -6px 0 rgba(30, 42, 90, 0.15);
+  }
+  .hill.h1 { left: -12vw; bottom: -26vh; width: 70vw; height: 44vh; background: #66d36e; }
+  .hill.h2 { right: -16vw; bottom: -30vh; width: 74vw; height: 48vh; background: #3fbf4f; }
+  .hill.h3 { left: 28vw; bottom: -34vh; width: 60vw; height: 40vh; background: #8be08f; }
+
+  #auth, #app { position: relative; z-index: 2; }
+
+  .title {
+    font-weight: 700;
+    color: var(--yellow);
+    -webkit-text-stroke: 7px var(--navy);
+    paint-order: stroke fill;
+    text-shadow: 0 5px 0 var(--navy);
+    letter-spacing: 0.02em;
   }
 
-  .mascot { display: block; }
-  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  .mascot {
+    display: block;
+    filter: drop-shadow(0 5px 0 rgba(30, 42, 90, 0.25));
+    animation: flip 14s infinite;
+  }
+  .mascot .pupil { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
   @keyframes blink {
     0%, 94%, 100% { transform: scaleY(1); }
     97% { transform: scaleY(0.1); }
   }
+  @keyframes flip {
+    0%, 40% { transform: scaleX(1); }
+    44% { transform: scaleX(0.05); }
+    48%, 88% { transform: scaleX(-1); }
+    92% { transform: scaleX(0.05); }
+    96%, 100% { transform: scaleX(1); }
+  }
 
   #auth {
     min-height: 100%;
+    height: 100%;
     display: grid;
     place-items: center;
-    padding: 24px;
-    background-image: radial-gradient(rgba(43,38,34,.12) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
+    padding: 90px 20px 30px;
+    overflow-y: auto;
   }
-  .auth-box {
-    --fill: var(--white);
-    width: 100%;
-    max-width: 360px;
-    padding: 30px 30px 24px;
-    transform: rotate(-0.8deg);
+  .card-wrap { position: relative; isolation: isolate; width: 100%; max-width: 380px; }
+  .card-wrap::before, .card-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 4px solid var(--navy);
+    border-radius: 24px;
   }
-  .auth-box .mascot { width: 84px; margin: -64px auto 6px; }
-  .auth-box h1 {
-    font-family: var(--head);
-    font-weight: 400;
-    font-size: 46px;
-    line-height: 1;
-    text-align: center;
+  .card-wrap::before { background: var(--yellow); transform: rotate(4deg); }
+  .card-wrap::after { background: var(--pink); transform: rotate(-3deg); }
+  .card {
+    background: var(--cream);
+    border: 4px solid var(--navy);
+    border-radius: 24px;
+    padding: 0 28px 26px;
+    box-shadow: var(--paper-shadow);
+    transform: rotate(-0.6deg);
   }
-  .auth-box .sub { text-align: center; color: var(--ink-soft); margin: 6px 0 14px; }
+  .card .mascot { width: 112px; margin: -64px auto 4px; }
+  .card h1 { font-size: 54px; line-height: 1; text-align: center; }
+  .card .sub { text-align: center; margin: 12px 0 6px; font-weight: 500; }
 
-  label { display: block; font-size: 16px; color: var(--ink-soft); margin: 14px 0 2px; }
-  input[type=text], input[type=email], input[type=password] {
+  label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 6px; }
+  input[type=text], input[type=email], input[type=password], textarea {
     width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 2.5px dashed var(--ink);
-    padding: 4px 2px;
+    background: #fff;
+    border: 3px solid var(--navy);
+    border-radius: 14px;
+    padding: 10px 14px;
     outline: none;
-    border-radius: 0;
+    box-shadow: inset 0 3px 0 rgba(30, 42, 90, 0.1);
   }
-  input:focus { border-bottom-style: solid; border-bottom-color: #e0527a; }
+  input:focus, textarea:focus {
+    border-color: var(--purple);
+    box-shadow: inset 0 3px 0 rgba(30, 42, 90, 0.1), 0 0 0 4px rgba(142, 107, 255, 0.3);
+  }
 
   .btn {
-    --fill: var(--pink);
-    display: block;
-    width: 100%;
-    margin-top: 24px;
-    padding: 9px 12px;
-    background: none;
-    border: 0;
+    --c: var(--green);
+    background: var(--c);
+    color: #fff;
+    border: 3.5px solid var(--navy);
+    border-radius: 16px;
+    padding: 10px 22px;
+    font-weight: 700;
+    font-size: 20px;
     cursor: pointer;
-    font-family: var(--head);
-    font-size: 24px;
+    box-shadow: 0 6px 0 var(--navy);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.08s, box-shadow 0.08s;
   }
-  .btn::before { border-radius: var(--wobble2); }
-  .btn:hover::before { box-shadow: 6px 6px 0 var(--ink); }
-  .btn:hover { transform: translate(-1px, -1px); }
-  .btn:active { transform: translate(3px, 3px); }
-  .btn:active::before { box-shadow: 1px 1px 0 var(--ink); }
-  .btn:disabled { opacity: .5; cursor: default; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--navy); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--navy); }
+  .btn:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: 0 6px 0 var(--navy); }
+  .btn.wide { width: 100%; margin-top: 24px; }
 
-  .link {
-    background: none;
-    border: 0;
-    padding: 0;
-    color: var(--ink);
+  .pill {
+    --c: #fff;
+    background: var(--c);
+    border: 3px solid var(--navy);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-weight: 600;
+    font-size: 16px;
     cursor: pointer;
-    text-decoration: underline wavy;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
+    box-shadow: 0 3px 0 var(--navy);
+    transition: transform 0.08s, box-shadow 0.08s;
   }
-  .link:hover { color: #e0527a; }
-  .auth-alt { margin-top: 20px; display: flex; justify-content: space-between; font-size: 17px; }
-  .err { color: #d03a5f; margin-top: 12px; min-height: 24px; text-align: center; }
+  .pill:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--navy); }
+  .pill:active { transform: translateY(3px); box-shadow: 0 0 0 var(--navy); }
+  .pill.hot { --c: var(--orange); }
+  .pill.sun { --c: var(--yellow); }
+
+  .auth-alt { margin-top: 22px; display: flex; justify-content: space-between; gap: 10px; }
+  .err {
+    margin-top: 12px;
+    min-height: 24px;
+    text-align: center;
+    font-weight: 600;
+    color: #c2214a;
+  }
 
   #app { height: 100%; display: flex; flex-direction: column; }
   header {
+    position: relative;
+    z-index: 3;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 26px;
-    border-bottom: 2.5px solid var(--ink);
-    background: var(--yellow);
+    padding: 8px 24px;
+    background: var(--red);
+    border-bottom: 4px solid var(--navy);
+    box-shadow: 0 6px 0 rgba(30, 42, 90, 0.22);
   }
-  header .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 30px; }
-  header .brand .mascot { width: 40px; }
-  header .who { display: flex; gap: 20px; align-items: center; font-size: 18px; }
-
-  #scroll {
-    flex: 1;
-    overflow-y: auto;
-    background-color: var(--paper);
-    background-image: repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
-    background-attachment: local;
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 5px;
+    border-bottom: 3px dashed rgba(255, 255, 255, 0.55);
+    pointer-events: none;
   }
-  @media (min-width: 900px) {
-    #scroll {
-      background-image:
-        linear-gradient(90deg, transparent 62px, rgba(224,82,122,.4) 62px 64px, transparent 64px),
-        repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
-    }
+  header .brand { display: flex; align-items: center; gap: 10px; }
+  header .brand .mascot { width: 46px; }
+  header .brand .title { font-size: 34px; line-height: 1; }
+  header .who { display: flex; gap: 12px; align-items: center; }
+  header .who #whoName { color: #fff; font-weight: 700; text-shadow: 0 2px 0 rgba(30, 42, 90, 0.5); }
+
+  #scroll { flex: 1; overflow-y: auto; position: relative; }
+  #scroll::-webkit-scrollbar { width: 12px; }
+  #scroll::-webkit-scrollbar-thumb { background: var(--navy); border: 3px solid var(--sky); border-radius: 999px; }
+  #log { max-width: 720px; margin: 0 auto; padding: 34px 22px 30px; }
+
+  .empty { text-align: center; padding-top: 3vh; }
+  .empty .mascot { width: 150px; margin: 0 auto 6px; }
+  .empty h2 { font-size: 42px; line-height: 1.1; }
+  .empty p {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 18px;
+    background: var(--cream);
+    border: 3px solid var(--navy);
+    border-radius: 14px;
+    box-shadow: var(--paper-shadow);
   }
-  #log { max-width: 700px; margin: 0 auto; padding: 32px 24px 28px; }
 
-  .empty { text-align: center; padding-top: 6vh; }
-  .empty .mascot { width: 130px; margin: 0 auto 8px; }
-  .empty h2 { font-family: var(--head); font-weight: 400; font-size: 38px; line-height: 1.1; }
-  .empty p { color: var(--ink-soft); margin-top: 6px; }
+  .msg {
+    --tilt: 0deg;
+    display: flex;
+    flex-direction: column;
+    max-width: 84%;
+    margin-bottom: 30px;
+    transform-origin: top center;
+    animation: unfold 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  @keyframes unfold {
+    from { opacity: 0; transform: perspective(700px) rotateX(-70deg) translateY(-10px); }
+    to   { opacity: 1; transform: rotate(var(--tilt)); }
+  }
+  .tag {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -3.5px;
+    padding: 3px 14px 6px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 rgba(30, 42, 90, 0.45);
+    border: 3.5px solid var(--navy);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .box {
+    padding: 14px 20px;
+    border: 3.5px solid var(--navy);
+    box-shadow: var(--paper-shadow);
+    line-height: 1.5;
+  }
+  .box .body { white-space: pre-wrap; word-wrap: break-word; }
 
-  .msg { display: flex; flex-direction: column; margin-bottom: 26px; max-width: 86%; }
-  .msg .who { font-family: var(--head); font-size: 17px; color: var(--ink-soft); margin: 0 10px 4px; }
-  .bubble { padding: 12px 18px; }
-  .bubble .body { white-space: pre-wrap; word-wrap: break-word; }
+  .msg.assistant { --tilt: -0.5deg; align-items: flex-start; }
+  .msg.assistant .tag { background: var(--blue); margin-left: 18px; }
+  .msg.assistant .box { background: var(--cream); border-radius: 6px 22px 22px 22px; }
 
-  .msg.user { margin-left: auto; align-items: flex-end; transform: rotate(0.5deg); }
-  .msg.user .bubble { --fill: var(--yellow); }
-  .msg.user .bubble::before { border-radius: 24px 6px 26px 22px / 20px 24px 8px 26px; }
+  .msg.user { --tilt: 0.6deg; margin-left: auto; align-items: flex-end; }
+  .msg.user .tag { background: var(--orange); margin-right: 18px; }
+  .msg.user .box { background: #ffe38a; border-radius: 22px 6px 22px 22px; }
 
-  .msg.assistant { align-items: flex-start; transform: rotate(-0.4deg); }
-  .msg.assistant .bubble { --fill: var(--white); }
-  .msg.assistant .bubble::before { border-radius: 6px 26px 22px 24px / 24px 8px 26px 20px; }
+  .msg.failed .box { background: #ffd0da; }
+  .msg.failed .tag { background: var(--red); }
 
-  .msg.failed .bubble { --fill: #ffd3d3; }
-
-  .dots { display: inline-flex; gap: 6px; padding: 6px 2px; }
+  .dots { display: inline-flex; gap: 8px; padding: 6px 2px; }
   .dots i {
-    width: 9px; height: 9px;
-    background: var(--ink);
+    width: 12px; height: 12px;
+    border: 2.5px solid var(--navy);
     border-radius: 50%;
     animation: hop 1s infinite;
   }
-  .dots i:nth-child(2) { animation-delay: .15s; }
-  .dots i:nth-child(3) { animation-delay: .3s; }
+  .dots i:nth-child(1) { background: var(--red); }
+  .dots i:nth-child(2) { background: var(--yellow); animation-delay: 0.15s; }
+  .dots i:nth-child(3) { background: var(--blue); animation-delay: 0.3s; }
   @keyframes hop {
     0%, 60%, 100% { transform: translateY(0); }
-    30% { transform: translateY(-7px); }
+    30% { transform: translateY(-9px); }
   }
 
   footer {
-    border-top: 2.5px solid var(--ink);
-    padding: 14px 24px 16px;
-    background: var(--blue);
+    position: relative;
+    z-index: 3;
+    padding: 16px 24px 16px;
+    background: var(--cream);
+    border-top: 4px solid var(--navy);
+    box-shadow: 0 -6px 0 rgba(30, 42, 90, 0.18);
+  }
+  footer::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 6px;
+    border-top: 3px dashed rgba(30, 42, 90, 0.22);
+    pointer-events: none;
   }
   form#composer {
-    max-width: 700px;
+    position: relative;
+    max-width: 720px;
     margin: 0 auto;
     display: flex;
-    gap: 16px;
+    gap: 14px;
     align-items: flex-end;
   }
-  .field { flex: 1; --fill: var(--white); }
-  .field::before { border-radius: 22px 8px 24px 10px / 10px 24px 8px 22px; }
-  textarea {
-    display: block;
-    width: 100%;
-    resize: none;
-    background: transparent;
-    border: 0;
-    padding: 10px 16px;
-    max-height: 180px;
-    outline: none;
-  }
-  textarea::placeholder { color: var(--ink-soft); }
-  #send { width: auto; margin: 0 0 4px; padding: 7px 22px; font-size: 22px; }
-  .guest-note { max-width: 700px; margin: 10px auto 0; font-size: 16px; }
+  textarea { flex: 1; resize: none; max-height: 180px; }
+  #send { --c: var(--orange); margin-bottom: 6px; padding: 8px 24px; }
+  .guest-note { max-width: 720px; margin: 12px auto 0; font-size: 15px; font-weight: 600; text-align: center; }
 
   @media (max-width: 600px) {
-    header { padding: 8px 14px; }
-    header .who { gap: 12px; font-size: 16px; }
-    #log { padding: 22px 14px; }
+    header { padding: 8px 12px; }
+    header .brand .title { font-size: 28px; -webkit-text-stroke-width: 6px; }
+    header .who { gap: 8px; }
+    header .who #whoName { display: none; }
+    #log { padding: 24px 14px; }
     .msg { max-width: 94%; }
-    footer { padding: 12px 14px; }
+    footer { padding: 14px 14px; }
+    .empty h2 { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -228,55 +353,97 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
-    </filter>
-    <symbol id="critter" viewBox="0 0 120 120">
-      <path d="M22 70c-4-30 16-52 40-52s46 18 40 50c-3 22-18 34-40 34S25 92 22 70z" fill="#ffd96b" stroke="#2b2622" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M40 22c-4-9-2-15 4-17M70 19c2-9 8-13 14-11" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse class="eye" cx="46" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <ellipse class="eye" cx="78" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <path d="M50 82c6 7 18 7 24 0" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="34" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-      <ellipse cx="92" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-    </symbol>
+    <g id="cloud">
+      <g fill="#1e2a5a" stroke="#1e2a5a" stroke-width="7" stroke-linejoin="round">
+        <circle cx="48" cy="62" r="24"/>
+        <circle cx="88" cy="42" r="32"/>
+        <circle cx="128" cy="58" r="26"/>
+        <rect x="48" y="62" width="80" height="24"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="48" cy="62" r="24"/>
+        <circle cx="88" cy="42" r="32"/>
+        <circle cx="128" cy="58" r="26"/>
+        <rect x="48" y="62" width="80" height="24"/>
+      </g>
+    </g>
+    <g id="star">
+      <polygon points="50,5 61,38 96,38 67,59 78,92 50,72 22,92 33,59 4,38 39,38" fill="#ffd23f" stroke="#1e2a5a" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="critter">
+      <ellipse cx="46" cy="110" rx="12" ry="6" fill="#ff9f1c" stroke="#1e2a5a" stroke-width="3.5"/>
+      <ellipse cx="76" cy="110" rx="12" ry="6" fill="#ff9f1c" stroke="#1e2a5a" stroke-width="3.5"/>
+      <path d="M60 34 L61 25" stroke="#1e2a5a" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(46 0) scale(0.3)">
+        <polygon points="50,5 61,38 96,38 67,59 78,92 50,72 22,92 33,59 4,38 39,38" fill="#ffd23f" stroke="#1e2a5a" stroke-width="10" stroke-linejoin="round"/>
+      </g>
+      <circle cx="24" cy="80" r="7" fill="#2ec4b6" stroke="#1e2a5a" stroke-width="3.5"/>
+      <circle cx="98" cy="80" r="7" fill="#2ec4b6" stroke="#1e2a5a" stroke-width="3.5"/>
+      <path d="M26 78 C22 50 38 32 60 32 C84 32 98 52 94 80 C92 98 78 108 60 108 C42 108 28 98 26 78Z" fill="#2ec4b6" stroke="#1e2a5a" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="48" cy="68" rx="11" ry="13" fill="#fff" stroke="#1e2a5a" stroke-width="3"/>
+      <ellipse cx="74" cy="68" rx="11" ry="13" fill="#fff" stroke="#1e2a5a" stroke-width="3"/>
+      <ellipse class="pupil" cx="50" cy="70" rx="5" ry="7" fill="#1e2a5a"/>
+      <ellipse class="pupil" cx="72" cy="70" rx="5" ry="7" fill="#1e2a5a"/>
+      <ellipse cx="37" cy="86" rx="6" ry="4" fill="#ff8fb1"/>
+      <ellipse cx="85" cy="86" rx="6" ry="4" fill="#ff8fb1"/>
+      <path d="M53 90 Q61 97 69 90" fill="none" stroke="#1e2a5a" stroke-width="4" stroke-linecap="round"/>
+    </g>
   </defs>
 </svg>
 
+<div id="stage" aria-hidden="true">
+  <svg class="cloud c1" viewBox="0 0 180 100"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 0 180 100"><use href="#cloud"/></svg>
+  <svg class="cloud c3" viewBox="0 0 180 100"><use href="#cloud"/></svg>
+  <svg class="cloud c4" viewBox="0 0 180 100"><use href="#cloud"/></svg>
+  <svg class="deco-star" style="left:8%;top:30%;animation-delay:-.5s" viewBox="0 0 100 100"><use href="#star"/></svg>
+  <svg class="deco-star" style="left:88%;top:18%;animation-delay:-1.4s" viewBox="0 0 100 100"><use href="#star"/></svg>
+  <svg class="deco-star" style="left:76%;top:46%;width:24px;animation-delay:-2.2s" viewBox="0 0 100 100"><use href="#star"/></svg>
+  <svg class="deco-star" style="left:20%;top:12%;width:24px;animation-delay:-.9s" viewBox="0 0 100 100"><use href="#star"/></svg>
+  <svg class="deco-star" style="left:50%;top:26%;width:20px;animation-delay:-1.8s" viewBox="0 0 100 100"><use href="#star"/></svg>
+  <div class="hill h3"></div>
+  <div class="hill h1"></div>
+  <div class="hill h2"></div>
+</div>
+
 <main id="auth">
-  <div class="auth-box sketch">
-    <svg class="mascot"><use href="#critter"/></svg>
-    <h1>Margin</h1>
-    <p class="sub">your scribbly little assistant</p>
+  <div class="card-wrap">
+    <div class="card">
+      <svg class="mascot" viewBox="0 0 120 120"><use href="#critter"/></svg>
+      <h1 class="title">Margin</h1>
+      <p class="sub">Your pop-up paper assistant</p>
 
-    <form id="authForm">
-      <div id="nameRow" hidden>
-        <label for="name">Name</label>
-        <input id="name" type="text" autocomplete="name">
+      <form id="authForm">
+        <div id="nameRow" hidden>
+          <label for="name">Name</label>
+          <input id="name" type="text" autocomplete="name">
+        </div>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="btn wide" id="authSubmit" type="submit">Sign in</button>
+        <div class="err" id="authErr"></div>
+      </form>
+
+      <div class="auth-alt">
+        <button class="pill sun" id="toggleMode" type="button">Make an account</button>
+        <button class="pill hot" id="guestBtn" type="button">Just visiting</button>
       </div>
-      <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="email" required>
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button class="btn sketch" id="authSubmit" type="submit">Sign in</button>
-      <div class="err" id="authErr"></div>
-    </form>
-
-    <div class="auth-alt">
-      <button class="link" id="toggleMode" type="button">Make an account</button>
-      <button class="link" id="guestBtn" type="button">Just visiting</button>
     </div>
   </div>
 </main>
 
 <div id="app" hidden>
   <header>
-    <span class="brand"><svg class="mascot"><use href="#critter"/></svg>Margin</span>
+    <span class="brand">
+      <svg class="mascot" viewBox="0 0 120 120"><use href="#critter"/></svg>
+      <span class="title">Margin</span>
+    </span>
     <span class="who">
       <span id="whoName"></span>
-      <button class="link" id="newChat" type="button">New page</button>
-      <button class="link" id="logout" type="button">Sign out</button>
+      <button class="pill sun" id="newChat" type="button">New page</button>
+      <button class="pill" id="logout" type="button">Sign out</button>
     </span>
   </header>
 
@@ -284,10 +451,8 @@
 
   <footer>
     <form id="composer">
-      <div class="field sketch">
-        <textarea id="input" rows="1" placeholder="Scribble something here..."></textarea>
-      </div>
-      <button id="send" class="btn sketch" type="submit">Send</button>
+      <textarea id="input" rows="1" placeholder="Type something..."></textarea>
+      <button id="send" class="btn" type="submit">Send</button>
     </form>
     <div class="guest-note" id="guestNote" hidden>Guest mode: this chat won't be saved.</div>
   </footer>
@@ -397,9 +562,9 @@
     const el = document.createElement('div');
     el.className = 'empty';
     el.innerHTML =
-      '<svg class="mascot"><use href="#critter"/></svg>' +
-      '<h2>Hi! What are we working on?</h2>' +
-      '<p>Questions, drafts, code, plans. Doodle away.</p>';
+      '<svg class="mascot" viewBox="0 0 120 120"><use href="#critter"/></svg>' +
+      '<h2 class="title">What are we making today?</h2>' +
+      '<p>Questions, drafts, code, plans. Just type below.</p>';
     return el;
   }
 
@@ -418,12 +583,12 @@
     const el = document.createElement('div');
     el.className = 'msg ' + role;
 
-    const who = document.createElement('div');
-    who.className = 'who';
-    who.textContent = role === 'user' ? 'you' : 'margin';
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.textContent = role === 'user' ? 'You' : 'Margin';
 
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble sketch';
+    const box = document.createElement('div');
+    box.className = 'box';
     const body = document.createElement('div');
     body.className = 'body';
 
@@ -433,8 +598,8 @@
       body.textContent = text;
     }
 
-    bubble.appendChild(body);
-    el.append(who, bubble);
+    box.appendChild(body);
+    el.append(tag, box);
     return el;
   }
 
@@ -476,7 +641,7 @@
       pending.replaceWith(msgEl('assistant', data.response));
       save();
     } catch (err) {
-      const failed = msgEl('assistant', 'Oops, that went sideways: ' + err.message);
+      const failed = msgEl('assistant', 'Oops, the paper tore: ' + err.message);
       failed.classList.add('failed');
       pending.replaceWith(failed);
     } finally {

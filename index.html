@@ -4,138 +4,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Margin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4f1ea;
-    --paper-2: #ebe7dd;
-    --ink: #1d1b17;
-    --ink-soft: #6b665c;
-    --line: #d8d3c6;
-    --accent: #b4532a;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --paper: #fdf8ec;
+    --ink: #2b2622;
+    --ink-soft: #7a7066;
+    --yellow: #ffd96b;
+    --pink: #ff9eb0;
+    --blue: #9ad4f5;
+    --white: #fffdf7;
+    --head: "Gochi Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+    --body: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+    --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    --wobble2: 18px 255px 18px 225px / 225px 18px 255px 18px;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.45;
   }
   button, input, textarea { font: inherit; color: inherit; }
   [hidden] { display: none !important; }
 
-  /* ---------- Auth ---------- */
+  .sketch { position: relative; isolation: isolate; }
+  .sketch::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill, var(--white));
+    border: 2.5px solid var(--ink);
+    border-radius: var(--wobble);
+    box-shadow: 4px 4px 0 var(--ink);
+    filter: url(#rough);
+    transition: box-shadow .12s;
+  }
+
+  .mascot { display: block; }
+  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  @keyframes blink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    97% { transform: scaleY(0.1); }
+  }
+
   #auth {
     min-height: 100%;
     display: grid;
     place-items: center;
     padding: 24px;
+    background-image: radial-gradient(rgba(43,38,34,.12) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
   }
-  .auth-box { width: 100%; max-width: 340px; }
+  .auth-box {
+    --fill: var(--white);
+    width: 100%;
+    max-width: 360px;
+    padding: 30px 30px 24px;
+    transform: rotate(-0.8deg);
+  }
+  .auth-box .mascot { width: 84px; margin: -64px auto 6px; }
   .auth-box h1 {
-    font-family: var(--serif);
+    font-family: var(--head);
     font-weight: 400;
-    font-size: 40px;
-    letter-spacing: -0.5px;
-    margin-bottom: 4px;
+    font-size: 46px;
+    line-height: 1;
+    text-align: center;
   }
-  .auth-box .sub { color: var(--ink-soft); margin-bottom: 32px; }
-  label { display: block; font-size: 13px; color: var(--ink-soft); margin: 16px 0 4px; }
+  .auth-box .sub { text-align: center; color: var(--ink-soft); margin: 6px 0 14px; }
+
+  label { display: block; font-size: 16px; color: var(--ink-soft); margin: 14px 0 2px; }
   input[type=text], input[type=email], input[type=password] {
     width: 100%;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--ink);
-    padding: 6px 0;
+    border-bottom: 2.5px dashed var(--ink);
+    padding: 4px 2px;
     outline: none;
     border-radius: 0;
   }
-  input:focus { border-bottom-color: var(--accent); }
+  input:focus { border-bottom-style: solid; border-bottom-color: #e0527a; }
+
   .btn {
-    display: block; width: 100%;
-    margin-top: 28px;
-    padding: 11px;
-    background: var(--ink);
-    color: var(--paper);
+    --fill: var(--pink);
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 9px 12px;
+    background: none;
     border: 0;
     cursor: pointer;
+    font-family: var(--head);
+    font-size: 24px;
   }
-  .btn:hover { background: #000; }
+  .btn::before { border-radius: var(--wobble2); }
+  .btn:hover::before { box-shadow: 6px 6px 0 var(--ink); }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn:active { transform: translate(3px, 3px); }
+  .btn:active::before { box-shadow: 1px 1px 0 var(--ink); }
   .btn:disabled { opacity: .5; cursor: default; }
-  .link {
-    background: none; border: 0; padding: 0;
-    color: var(--ink-soft); cursor: pointer;
-    text-decoration: underline; text-underline-offset: 3px;
-    font-size: 14px;
-  }
-  .link:hover { color: var(--accent); }
-  .auth-alt { margin-top: 20px; display: flex; justify-content: space-between; }
-  .err { color: var(--accent); font-size: 14px; margin-top: 14px; min-height: 20px; }
 
-  /* ---------- App ---------- */
+  .link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .link:hover { color: #e0527a; }
+  .auth-alt { margin-top: 20px; display: flex; justify-content: space-between; font-size: 17px; }
+  .err { color: #d03a5f; margin-top: 12px; min-height: 24px; text-align: center; }
+
   #app { height: 100%; display: flex; flex-direction: column; }
   header {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 16px 28px;
-    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 26px;
+    border-bottom: 2.5px solid var(--ink);
+    background: var(--yellow);
   }
-  header .name { font-family: var(--serif); font-size: 22px; }
-  header .who { font-size: 14px; color: var(--ink-soft); display: flex; gap: 18px; }
+  header .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 30px; }
+  header .brand .mascot { width: 40px; }
+  header .who { display: flex; gap: 20px; align-items: center; font-size: 18px; }
 
-  #scroll { flex: 1; overflow-y: auto; }
-  #log { max-width: 680px; margin: 0 auto; padding: 36px 24px 24px; }
-
-  .empty { color: var(--ink-soft); padding-top: 12vh; }
-  .empty h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--ink); margin-bottom: 6px; }
-
-  .msg { margin-bottom: 28px; }
-  .msg .who {
-    font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--ink-soft); margin-bottom: 2px;
+  #scroll {
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
+    background-attachment: local;
   }
-  .msg.user .who { color: var(--accent); }
-  .msg .body { white-space: pre-wrap; word-wrap: break-word; }
-  .msg.assistant .body { font-family: var(--serif); font-size: 17.5px; }
-  .pending .body { color: var(--ink-soft); font-style: italic; }
+  @media (min-width: 900px) {
+    #scroll {
+      background-image:
+        linear-gradient(90deg, transparent 62px, rgba(224,82,122,.4) 62px 64px, transparent 64px),
+        repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
+    }
+  }
+  #log { max-width: 700px; margin: 0 auto; padding: 32px 24px 28px; }
 
-  footer { border-top: 1px solid var(--line); padding: 14px 24px 18px; background: var(--paper); }
+  .empty { text-align: center; padding-top: 6vh; }
+  .empty .mascot { width: 130px; margin: 0 auto 8px; }
+  .empty h2 { font-family: var(--head); font-weight: 400; font-size: 38px; line-height: 1.1; }
+  .empty p { color: var(--ink-soft); margin-top: 6px; }
+
+  .msg { display: flex; flex-direction: column; margin-bottom: 26px; max-width: 86%; }
+  .msg .who { font-family: var(--head); font-size: 17px; color: var(--ink-soft); margin: 0 10px 4px; }
+  .bubble { padding: 12px 18px; }
+  .bubble .body { white-space: pre-wrap; word-wrap: break-word; }
+
+  .msg.user { margin-left: auto; align-items: flex-end; transform: rotate(0.5deg); }
+  .msg.user .bubble { --fill: var(--yellow); }
+  .msg.user .bubble::before { border-radius: 24px 6px 26px 22px / 20px 24px 8px 26px; }
+
+  .msg.assistant { align-items: flex-start; transform: rotate(-0.4deg); }
+  .msg.assistant .bubble { --fill: var(--white); }
+  .msg.assistant .bubble::before { border-radius: 6px 26px 22px 24px / 24px 8px 26px 20px; }
+
+  .msg.failed .bubble { --fill: #ffd3d3; }
+
+  .dots { display: inline-flex; gap: 6px; padding: 6px 2px; }
+  .dots i {
+    width: 9px; height: 9px;
+    background: var(--ink);
+    border-radius: 50%;
+    animation: hop 1s infinite;
+  }
+  .dots i:nth-child(2) { animation-delay: .15s; }
+  .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes hop {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-7px); }
+  }
+
+  footer {
+    border-top: 2.5px solid var(--ink);
+    padding: 14px 24px 16px;
+    background: var(--blue);
+  }
   form#composer {
-    max-width: 680px; margin: 0 auto;
-    display: flex; gap: 12px; align-items: flex-end;
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
   }
+  .field { flex: 1; --fill: var(--white); }
+  .field::before { border-radius: 22px 8px 24px 10px / 10px 24px 8px 22px; }
   textarea {
-    flex: 1; resize: none;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    padding: 10px 12px;
+    display: block;
+    width: 100%;
+    resize: none;
+    background: transparent;
+    border: 0;
+    padding: 10px 16px;
     max-height: 180px;
     outline: none;
-    border-radius: 2px;
   }
-  textarea:focus { border-color: var(--ink); }
-  #send {
-    background: var(--ink); color: var(--paper);
-    border: 0; padding: 10px 18px; cursor: pointer; border-radius: 2px;
-  }
-  #send:disabled { opacity: .4; cursor: default; }
-  .guest-note { max-width: 680px; margin: 8px auto 0; font-size: 12px; color: var(--ink-soft); }
+  textarea::placeholder { color: var(--ink-soft); }
+  #send { width: auto; margin: 0 0 4px; padding: 7px 22px; font-size: 22px; }
+  .guest-note { max-width: 700px; margin: 10px auto 0; font-size: 16px; }
 
   @media (max-width: 600px) {
-    header { padding: 12px 16px; }
-    #log { padding: 24px 16px; }
+    header { padding: 8px 14px; }
+    header .who { gap: 12px; font-size: 16px; }
+    #log { padding: 22px 14px; }
+    .msg { max-width: 94%; }
+    footer { padding: 12px 14px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Auth -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+    </filter>
+    <symbol id="critter" viewBox="0 0 120 120">
+      <path d="M22 70c-4-30 16-52 40-52s46 18 40 50c-3 22-18 34-40 34S25 92 22 70z" fill="#ffd96b" stroke="#2b2622" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M40 22c-4-9-2-15 4-17M70 19c2-9 8-13 14-11" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
+      <ellipse class="eye" cx="46" cy="62" rx="5" ry="7" fill="#2b2622"/>
+      <ellipse class="eye" cx="78" cy="62" rx="5" ry="7" fill="#2b2622"/>
+      <path d="M50 82c6 7 18 7 24 0" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
+      <ellipse cx="92" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
 <main id="auth">
-  <div class="auth-box">
+  <div class="auth-box sketch">
+    <svg class="mascot"><use href="#critter"/></svg>
     <h1>Margin</h1>
-    <p class="sub">An assistant for whatever you're working on.</p>
+    <p class="sub">your scribbly little assistant</p>
 
     <form id="authForm">
       <div id="nameRow" hidden>
@@ -146,24 +259,23 @@
       <input id="email" type="email" autocomplete="email" required>
       <label for="password">Password</label>
       <input id="password" type="password" autocomplete="current-password" required>
-      <button class="btn" id="authSubmit" type="submit">Sign in</button>
+      <button class="btn sketch" id="authSubmit" type="submit">Sign in</button>
       <div class="err" id="authErr"></div>
     </form>
 
     <div class="auth-alt">
-      <button class="link" id="toggleMode" type="button">Create an account</button>
-      <button class="link" id="guestBtn" type="button">Continue as guest</button>
+      <button class="link" id="toggleMode" type="button">Make an account</button>
+      <button class="link" id="guestBtn" type="button">Just visiting</button>
     </div>
   </div>
 </main>
 
-<!-- App -->
 <div id="app" hidden>
   <header>
-    <span class="name">Margin</span>
+    <span class="brand"><svg class="mascot"><use href="#critter"/></svg>Margin</span>
     <span class="who">
       <span id="whoName"></span>
-      <button class="link" id="newChat" type="button">New chat</button>
+      <button class="link" id="newChat" type="button">New page</button>
       <button class="link" id="logout" type="button">Sign out</button>
     </span>
   </header>
@@ -172,21 +284,21 @@
 
   <footer>
     <form id="composer">
-      <textarea id="input" rows="1" placeholder="Ask anything"></textarea>
-      <button id="send" type="submit">Send</button>
+      <div class="field sketch">
+        <textarea id="input" rows="1" placeholder="Scribble something here..."></textarea>
+      </div>
+      <button id="send" class="btn sketch" type="submit">Send</button>
     </form>
-    <div class="guest-note" id="guestNote" hidden>Guest mode: this chat isn't saved.</div>
+    <div class="guest-note" id="guestNote" hidden>Guest mode: this chat won't be saved.</div>
   </footer>
 </div>
 
 <script>
-  // ---- Config: point this at your server ----
   const API_URL = 'http://localhost:3001';
 
   const $ = id => document.getElementById(id);
   const state = { user: null, guest: false, conversationId: null, history: [], busy: false, signup: false };
 
-  // ---------- Helpers ----------
   async function api(path, opts = {}) {
     const res = await fetch(API_URL + path, {
       headers: { 'Content-Type': 'application/json' },
@@ -205,12 +317,11 @@
     } catch (_) {}
   }
 
-  // ---------- Auth ----------
   function setMode(signup) {
     state.signup = signup;
     $('nameRow').hidden = !signup;
-    $('authSubmit').textContent = signup ? 'Create account' : 'Sign in';
-    $('toggleMode').textContent = signup ? 'I have an account' : 'Create an account';
+    $('authSubmit').textContent = signup ? 'Sign me up' : 'Sign in';
+    $('toggleMode').textContent = signup ? 'I have an account' : 'Make an account';
     $('password').autocomplete = signup ? 'new-password' : 'current-password';
     $('authErr').textContent = '';
   }
@@ -245,7 +356,9 @@
 
   $('logout').onclick = () => {
     try { localStorage.removeItem('margin_user'); localStorage.removeItem('margin_conv'); } catch (_) {}
-    state.user = null; state.conversationId = null; state.history = [];
+    state.user = null;
+    state.conversationId = null;
+    state.history = [];
     $('app').hidden = true;
     $('auth').hidden = false;
     $('password').value = '';
@@ -258,7 +371,6 @@
     renderAll();
   };
 
-  // ---------- Chat ----------
   async function enterApp() {
     $('auth').hidden = true;
     $('app').hidden = false;
@@ -274,18 +386,28 @@
           const last = msgs[msgs.length - 1];
           state.conversationId = last.conversationId || state.conversationId;
         }
-      } catch (_) { /* start empty if history fails */ }
+      } catch (_) {}
       save();
     }
     renderAll();
     $('input').focus();
   }
 
+  function emptyEl() {
+    const el = document.createElement('div');
+    el.className = 'empty';
+    el.innerHTML =
+      '<svg class="mascot"><use href="#critter"/></svg>' +
+      '<h2>Hi! What are we working on?</h2>' +
+      '<p>Questions, drafts, code, plans. Doodle away.</p>';
+    return el;
+  }
+
   function renderAll() {
     const log = $('log');
     log.innerHTML = '';
     if (!state.history.length) {
-      log.innerHTML = '<div class="empty"><h2>What are you working on?</h2><p>Questions, drafts, code, plans. Start typing below.</p></div>';
+      log.appendChild(emptyEl());
       return;
     }
     state.history.forEach(m => log.appendChild(msgEl(m.role, m.text)));
@@ -294,14 +416,25 @@
 
   function msgEl(role, text, pending) {
     const el = document.createElement('div');
-    el.className = 'msg ' + role + (pending ? ' pending' : '');
+    el.className = 'msg ' + role;
+
     const who = document.createElement('div');
     who.className = 'who';
-    who.textContent = role === 'user' ? 'You' : 'Margin';
+    who.textContent = role === 'user' ? 'you' : 'margin';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble sketch';
     const body = document.createElement('div');
     body.className = 'body';
-    body.textContent = text;   // textContent, never innerHTML: model output isn't trusted
-    el.append(who, body);
+
+    if (pending) {
+      body.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    } else {
+      body.textContent = text;
+    }
+
+    bubble.appendChild(body);
+    el.append(who, bubble);
     return el;
   }
 
@@ -323,7 +456,7 @@
     if (!state.history.length) $('log').innerHTML = '';
     state.history.push({ role: 'user', text });
     $('log').appendChild(msgEl('user', text));
-    const pending = msgEl('assistant', 'Thinking…', true);
+    const pending = msgEl('assistant', '', true);
     $('log').appendChild(pending);
     scrollDown();
 
@@ -335,7 +468,6 @@
           userId: state.user.id,
           conversationId: state.conversationId,
           guest: state.guest,
-          // only used for guests (see backend note); harmless otherwise
           history: state.guest ? state.history.slice(0, -1) : undefined
         })
       });
@@ -344,8 +476,9 @@
       pending.replaceWith(msgEl('assistant', data.response));
       save();
     } catch (err) {
-      pending.classList.remove('pending');
-      pending.querySelector('.body').textContent = 'Something went wrong: ' + err.message;
+      const failed = msgEl('assistant', 'Oops, that went sideways: ' + err.message);
+      failed.classList.add('failed');
+      pending.replaceWith(failed);
     } finally {
       state.busy = false;
       $('send').disabled = false;
@@ -365,7 +498,6 @@
   }
   $('input').addEventListener('input', autosize);
 
-  // ---------- Restore session ----------
   (function init() {
     setMode(false);
     try {

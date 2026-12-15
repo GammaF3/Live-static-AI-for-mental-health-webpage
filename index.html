@@ -1,514 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Margin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #fdf8ec;
-    --ink: #2b2622;
-    --ink-soft: #7a7066;
-    --yellow: #ffd96b;
-    --pink: #ff9eb0;
-    --blue: #9ad4f5;
-    --white: #fffdf7;
-    --head: "Gochi Hand", "Chalkboard SE", "Comic Sans MS", cursive;
-    --body: "Patrick Hand", "Chalkboard SE", "Comic Sans MS", cursive;
-    --wobble: 255px 18px 225px 18px / 18px 225px 18px 255px;
-    --wobble2: 18px 255px 18px 225px / 225px 18px 255px 18px;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 19px;
-    line-height: 1.45;
-  }
-  button, input, textarea { font: inherit; color: inherit; }
-  [hidden] { display: none !important; }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Therapy Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
 
-  .sketch { position: relative; isolation: isolate; }
-  .sketch::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--fill, var(--white));
-    border: 2.5px solid var(--ink);
-    border-radius: var(--wobble);
-    box-shadow: 4px 4px 0 var(--ink);
-    filter: url(#rough);
-    transition: box-shadow .12s;
-  }
+        /* LOGIN / SIGNUP CONTAINER */
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative; /* ✅ needed for the info icon corner */
+        }
+        .auth-container h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .auth-container p { color: #999; margin-bottom: 24px; font-size: 15px; }
 
-  .mascot { display: block; }
-  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
-  @keyframes blink {
-    0%, 94%, 100% { transform: scaleY(1); }
-    97% { transform: scaleY(0.1); }
-  }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display:block; margin-bottom:8px; color:#ddd; font-size:14px; font-weight:500; }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .form-group input::placeholder { color: #666; }
 
-  #auth {
-    min-height: 100%;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background-image: radial-gradient(rgba(43,38,34,.12) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-  }
-  .auth-box {
-    --fill: var(--white);
-    width: 100%;
-    max-width: 360px;
-    padding: 30px 30px 24px;
-    transform: rotate(-0.8deg);
-  }
-  .auth-box .mascot { width: 84px; margin: -64px auto 6px; }
-  .auth-box h1 {
-    font-family: var(--head);
-    font-weight: 400;
-    font-size: 46px;
-    line-height: 1;
-    text-align: center;
-  }
-  .auth-box .sub { text-align: center; color: var(--ink-soft); margin: 6px 0 14px; }
+        .auth-btn, button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .auth-btn:hover, button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .auth-btn:disabled, button:disabled { background:#333; cursor:not-allowed; transform:none; box-shadow:none; }
 
-  label { display: block; font-size: 16px; color: var(--ink-soft); margin: 14px 0 2px; }
-  input[type=text], input[type=email], input[type=password] {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 2.5px dashed var(--ink);
-    padding: 4px 2px;
-    outline: none;
-    border-radius: 0;
-  }
-  input:focus { border-bottom-style: solid; border-bottom-color: #e0527a; }
+        .guest-btn {
+            background: transparent;
+            border: 1px solid #667eea;
+            margin-top: 10px;
+        }
+        .guest-btn:hover { background: rgba(102,126,234,0.1); box-shadow:none; }
 
-  .btn {
-    --fill: var(--pink);
-    display: block;
-    width: 100%;
-    margin-top: 24px;
-    padding: 9px 12px;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font-family: var(--head);
-    font-size: 24px;
-  }
-  .btn::before { border-radius: var(--wobble2); }
-  .btn:hover::before { box-shadow: 6px 6px 0 var(--ink); }
-  .btn:hover { transform: translate(-1px, -1px); }
-  .btn:active { transform: translate(3px, 3px); }
-  .btn:active::before { box-shadow: 1px 1px 0 var(--ink); }
-  .btn:disabled { opacity: .5; cursor: default; }
+        .error-message {
+            background: rgba(255,107,107,0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: none;
+            text-align: left;
+        }
+        .error-message.show { display: block; }
 
-  .link {
-    background: none;
-    border: 0;
-    padding: 0;
-    color: var(--ink);
-    cursor: pointer;
-    text-decoration: underline wavy;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-  }
-  .link:hover { color: #e0527a; }
-  .auth-alt { margin-top: 20px; display: flex; justify-content: space-between; font-size: 17px; }
-  .err { color: #d03a5f; margin-top: 12px; min-height: 24px; text-align: center; }
+        .toggle-link { margin-top: 18px; color:#999; font-size:14px; cursor:pointer; }
+        .toggle-link span { color:#667eea; font-weight:600; }
+        .toggle-link span:hover { text-decoration: underline; }
 
-  #app { height: 100%; display: flex; flex-direction: column; }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 26px;
-    border-bottom: 2.5px solid var(--ink);
-    background: var(--yellow);
-  }
-  header .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 30px; }
-  header .brand .mascot { width: 40px; }
-  header .who { display: flex; gap: 20px; align-items: center; font-size: 18px; }
+        /* NEW: tiny API status line */
+        .api-status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+            word-break: break-all;
+        }
 
-  #scroll {
-    flex: 1;
-    overflow-y: auto;
-    background-color: var(--paper);
-    background-image: repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
-    background-attachment: local;
-  }
-  @media (min-width: 900px) {
-    #scroll {
-      background-image:
-        linear-gradient(90deg, transparent 62px, rgba(224,82,122,.4) 62px 64px, transparent 64px),
-        repeating-linear-gradient(transparent 0 33px, rgba(90,140,210,.22) 33px 35px);
-    }
-  }
-  #log { max-width: 700px; margin: 0 auto; padding: 32px 24px 28px; }
+        /* ✅ NEW: Help / Info corner (HTML+CSS only) */
+        .help-corner {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 5;
+        }
+        .help-corner input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .help-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid #333;
+            background: rgba(10,10,10,0.9);
+            color: #ddd;
+            font-weight: 700;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .help-icon:hover { transform: translateY(-1px); border-color: #667eea; }
+        .help-tip {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 260px;
+            background: rgba(20,20,20,0.98);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 12px 12px 10px;
+            text-align: left;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+            display: none;
+        }
+        .help-tip h4 {
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .help-tip p {
+            font-size: 12px;
+            line-height: 1.45;
+            color: #bbb;
+            margin-bottom: 8px;
+        }
+        .help-tip ul {
+            margin-left: 16px;
+            color: #bbb;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .help-tip li { margin: 3px 0; }
+        /* open when checked */
+        #helpToggle:checked ~ .help-tip { display: block; }
+        /* small caret */
+        .help-tip::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            right: 12px;
+            width: 12px;
+            height: 12px;
+            background: rgba(20,20,20,0.98);
+            border-left: 1px solid #333;
+            border-top: 1px solid #333;
+            transform: rotate(45deg);
+        }
 
-  .empty { text-align: center; padding-top: 6vh; }
-  .empty .mascot { width: 130px; margin: 0 auto 8px; }
-  .empty h2 { font-family: var(--head); font-weight: 400; font-size: 38px; line-height: 1.1; }
-  .empty p { color: var(--ink-soft); margin-top: 6px; }
+        /* MOOD SELECTOR */
+        .mood-selector { max-width: 800px; width: 100%; text-align: center; display: none; }
+        .mood-selector h1 { font-size: 48px; margin-bottom: 20px; }
+        .mood-selector p { font-size: 18px; color: #999; margin-bottom: 50px; }
+        .mood-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 600px; margin: 0 auto; }
+        .mood-sphere {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 40px;
+        }
+        .mood-sphere:hover { transform: scale(1.1); box-shadow: 0 20px 60px rgba(255,255,255,0.3); }
+        .mood-sphere.red { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
+        .mood-sphere.yellow { background: linear-gradient(135deg, #ffd93d 0%, #f9ca24 100%); }
+        .mood-sphere.blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .mood-sphere.green { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .mood-sphere h3 { font-size: 20px; margin-bottom: 10px; font-weight: 600; }
+        .mood-sphere p { font-size: 14px; color: rgba(255,255,255,0.9); }
 
-  .msg { display: flex; flex-direction: column; margin-bottom: 26px; max-width: 86%; }
-  .msg .who { font-family: var(--head); font-size: 17px; color: var(--ink-soft); margin: 0 10px 4px; }
-  .bubble { padding: 12px 18px; }
-  .bubble .body { white-space: pre-wrap; word-wrap: break-word; }
-
-  .msg.user { margin-left: auto; align-items: flex-end; transform: rotate(0.5deg); }
-  .msg.user .bubble { --fill: var(--yellow); }
-  .msg.user .bubble::before { border-radius: 24px 6px 26px 22px / 20px 24px 8px 26px; }
-
-  .msg.assistant { align-items: flex-start; transform: rotate(-0.4deg); }
-  .msg.assistant .bubble { --fill: var(--white); }
-  .msg.assistant .bubble::before { border-radius: 6px 26px 22px 24px / 24px 8px 26px 20px; }
-
-  .msg.failed .bubble { --fill: #ffd3d3; }
-
-  .dots { display: inline-flex; gap: 6px; padding: 6px 2px; }
-  .dots i {
-    width: 9px; height: 9px;
-    background: var(--ink);
-    border-radius: 50%;
-    animation: hop 1s infinite;
-  }
-  .dots i:nth-child(2) { animation-delay: .15s; }
-  .dots i:nth-child(3) { animation-delay: .3s; }
-  @keyframes hop {
-    0%, 60%, 100% { transform: translateY(0); }
-    30% { transform: translateY(-7px); }
-  }
-
-  footer {
-    border-top: 2.5px solid var(--ink);
-    padding: 14px 24px 16px;
-    background: var(--blue);
-  }
-  form#composer {
-    max-width: 700px;
-    margin: 0 auto;
-    display: flex;
-    gap: 16px;
-    align-items: flex-end;
-  }
-  .field { flex: 1; --fill: var(--white); }
-  .field::before { border-radius: 22px 8px 24px 10px / 10px 24px 8px 22px; }
-  textarea {
-    display: block;
-    width: 100%;
-    resize: none;
-    background: transparent;
-    border: 0;
-    padding: 10px 16px;
-    max-height: 180px;
-    outline: none;
-  }
-  textarea::placeholder { color: var(--ink-soft); }
-  #send { width: auto; margin: 0 0 4px; padding: 7px 22px; font-size: 22px; }
-  .guest-note { max-width: 700px; margin: 10px auto 0; font-size: 16px; }
-
-  @media (max-width: 600px) {
-    header { padding: 8px 14px; }
-    header .who { gap: 12px; font-size: 16px; }
-    #log { padding: 22px 14px; }
-    .msg { max-width: 94%; }
-    footer { padding: 12px 14px; }
-  }
-</style>
+        /* CHAT INTERFACE */
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: none;
+        }
+        .container.active { display: block; }
+        .header {
+            background: #1a1a1a;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .header-text h1 { font-size: 28px; margin-bottom: 5px; }
+        .header-text p { opacity: 0.7; font-size: 14px; }
+        .mood-indicator { width: 60px; height: 60px; border-radius: 50%; }
+        .chat-area {
+            padding: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #0a0a0a;
+        }
+        .message { margin-bottom: 20px; display: flex; align-items: flex-start; }
+        .message.user { flex-direction: row-reverse; }
+        .message-bubble {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-bottom-right-radius: 4px;
+        }
+        .message.assistant .message-bubble {
+            background: #222;
+            border-bottom-left-radius: 4px;
+        }
+        .input-area { padding: 20px 30px 30px; border-top: 1px solid #333; }
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: none;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        textarea:focus { outline: none; border-color: #667eea; }
+        textarea::placeholder { color: #666; }
+        .disclaimer { text-align:center; color:#666; font-size:12px; padding: 15px; }
+        .user-info { font-size:12px; color:#999; margin-top:5px; }
+        .logout-btn { background: transparent; border: 1px solid #667eea; padding: 8px 16px; font-size: 12px; margin-top: 10px; width: auto; }
+        .logout-btn:hover { background: rgba(102,126,234,0.1); box-shadow:none; transform:none; }
+    </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
-    </filter>
-    <symbol id="critter" viewBox="0 0 120 120">
-      <path d="M22 70c-4-30 16-52 40-52s46 18 40 50c-3 22-18 34-40 34S25 92 22 70z" fill="#ffd96b" stroke="#2b2622" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M40 22c-4-9-2-15 4-17M70 19c2-9 8-13 14-11" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse class="eye" cx="46" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <ellipse class="eye" cx="78" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <path d="M50 82c6 7 18 7 24 0" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="34" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-      <ellipse cx="92" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-    </symbol>
-  </defs>
-</svg>
+<!-- LOGIN / SIGNUP -->
+<div class="auth-container" id="authContainer">
 
-<main id="auth">
-  <div class="auth-box sketch">
-    <svg class="mascot"><use href="#critter"/></svg>
-    <h1>Margin</h1>
-    <p class="sub">your scribbly little assistant</p>
-
-    <form id="authForm">
-      <div id="nameRow" hidden>
-        <label for="name">Name</label>
-        <input id="name" type="text" autocomplete="name">
-      </div>
-      <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="email" required>
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button class="btn sketch" id="authSubmit" type="submit">Sign in</button>
-      <div class="err" id="authErr"></div>
-    </form>
-
-    <div class="auth-alt">
-      <button class="link" id="toggleMode" type="button">Make an account</button>
-      <button class="link" id="guestBtn" type="button">Just visiting</button>
+    <!-- ✅ NEW: corner info icon + mini instructions (HTML+CSS only) -->
+    <div class="help-corner">
+        <input type="checkbox" id="helpToggle">
+        <label class="help-icon" for="helpToggle" title="How to use">i</label>
+        <div class="help-tip">
+            <h4>How to use</h4>
+            <p>Quick demo flow:</p>
+            <ul>
+                <li>Sign in / sign up, or choose <b>Guest</b>.</li>
+                <li>Pick a mood color to start a session.</li>
+                <li>Type how you feel and press <b>Send</b>.</li>
+                <li>Remember this is just an AI conversation and doesn't replace real therapy
+                if you are experiencing a real crisis call 988 for help</li>
+            </ul>
+        </div>
     </div>
-  </div>
-</main>
 
-<div id="app" hidden>
-  <header>
-    <span class="brand"><svg class="mascot"><use href="#critter"/></svg>Margin</span>
-    <span class="who">
-      <span id="whoName"></span>
-      <button class="link" id="newChat" type="button">New page</button>
-      <button class="link" id="logout" type="button">Sign out</button>
-    </span>
-  </header>
+    <h1 id="authTitle">Welcome Back</h1>
+    <p id="authSubtitle">Sign in to continue to your therapy sessions</p>
 
-  <div id="scroll"><div id="log"></div></div>
+    <div class="error-message" id="errorMessage"></div>
 
-  <footer>
-    <form id="composer">
-      <div class="field sketch">
-        <textarea id="input" rows="1" placeholder="Scribble something here..."></textarea>
-      </div>
-      <button id="send" class="btn sketch" type="submit">Send</button>
+    <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="form-group" id="nameGroup" style="display:none;">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="auth-btn" id="authBtn">Sign In</button>
     </form>
-    <div class="guest-note" id="guestNote" hidden>Guest mode: this chat won't be saved.</div>
-  </footer>
+
+    <button class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
+
+    <div class="toggle-link" id="toggleLink">
+        Don't have an account? <span onclick="toggleAuth()">Sign up</span>
+    </div>
+
+    <!-- NEW: show which API you are calling -->
+    <div class="api-status" id="apiStatus"></div>
+</div>
+
+<!-- MOOD SELECTOR -->
+<div class="mood-selector" id="moodSelector">
+    <h1>How are you feeling?</h1>
+    <p>Tap the color that best describes how you feel right now</p>
+
+    <div class="mood-grid">
+        <div class="mood-sphere red" onclick="selectMood('red')">
+            <h3>High Energy<br>Unpleasant</h3>
+            <p>Anxious, Angry, Stressed</p>
+        </div>
+        <div class="mood-sphere yellow" onclick="selectMood('yellow')">
+            <h3>High Energy<br>Pleasant</h3>
+            <p>Happy, Excited, Energetic</p>
+        </div>
+        <div class="mood-sphere blue" onclick="selectMood('blue')">
+            <h3>Low Energy<br>Unpleasant</h3>
+            <p>Sad, Tired, Depressed</p>
+        </div>
+        <div class="mood-sphere green" onclick="selectMood('green')">
+            <h3>Low Energy<br>Pleasant</h3>
+            <p>Calm, Relaxed, Peaceful</p>
+        </div>
+    </div>
+</div>
+
+<!-- CHAT INTERFACE -->
+<div class="container" id="chatContainer">
+    <div class="header">
+        <div class="header-text">
+            <h1>AI Therapy Assistant</h1>
+            <p>A safe space to share your thoughts and feelings</p>
+            <div class="user-info" id="userInfo"></div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+        <div class="mood-indicator" id="moodIndicator"></div>
+    </div>
+
+    <div class="chat-area" id="chatArea"></div>
+
+    <div class="input-area">
+        <textarea id="prompt" placeholder="Share your thoughts..." rows="3"></textarea>
+        <button onclick="sendMessage()" id="sendBtn">Send</button>
+    </div>
+
+    <div class="disclaimer">
+        Note: This is an AI assistant and not a replacement for professional mental health care.
+    </div>
 </div>
 
 <script>
-  const API_URL = 'http://localhost:3001';
+    // ===== CONFIG =====
+    // ✅ Default now points to your LAN backend so your classmates can use it
+    // Override still works: ?api=http://10.129.105.116:3001
+    const API_URL =
+        new URLSearchParams(location.search).get("api")
+        || "http://10.129.105.116:3001";
+    // ==================
 
-  const $ = id => document.getElementById(id);
-  const state = { user: null, guest: false, conversationId: null, history: [], busy: false, signup: false };
+    const authContainer = document.getElementById('authContainer');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+    const authBtn = document.getElementById('authBtn');
+    const toggleLink = document.getElementById('toggleLink');
+    const nameGroup = document.getElementById('nameGroup');
+    const errorMessage = document.getElementById('errorMessage');
 
-  async function api(path, opts = {}) {
-    const res = await fetch(API_URL + path, {
-      headers: { 'Content-Type': 'application/json' },
-      ...opts
-    });
-    let data = null;
-    try { data = await res.json(); } catch (_) {}
-    if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
-    return data;
-  }
+    const moodSelector = document.getElementById('moodSelector');
+    const chatContainer = document.getElementById('chatContainer');
+    const chatArea = document.getElementById('chatArea');
+    const promptInput = document.getElementById('prompt');
+    const sendBtn = document.getElementById('sendBtn');
+    const moodIndicator = document.getElementById('moodIndicator');
+    const userInfo = document.getElementById('userInfo');
 
-  function save() {
-    try {
-      localStorage.setItem('margin_user', JSON.stringify(state.user));
-      localStorage.setItem('margin_conv', state.conversationId || '');
-    } catch (_) {}
-  }
+    // NEW: show API url on screen
+    const apiStatus = document.getElementById('apiStatus');
+    apiStatus.textContent = `API: ${API_URL}`;
 
-  function setMode(signup) {
-    state.signup = signup;
-    $('nameRow').hidden = !signup;
-    $('authSubmit').textContent = signup ? 'Sign me up' : 'Sign in';
-    $('toggleMode').textContent = signup ? 'I have an account' : 'Make an account';
-    $('password').autocomplete = signup ? 'new-password' : 'current-password';
-    $('authErr').textContent = '';
-  }
-  $('toggleMode').onclick = () => setMode(!state.signup);
+    let currentUser = null;
+    let conversationId = null;
+    let isSignup = false;
 
-  $('authForm').onsubmit = async e => {
-    e.preventDefault();
-    const btn = $('authSubmit');
-    btn.disabled = true;
-    $('authErr').textContent = '';
-    try {
-      const body = { email: $('email').value.trim(), password: $('password').value };
-      if (state.signup) body.name = $('name').value.trim();
-      const user = await api(state.signup ? '/api/signup' : '/api/login', {
-        method: 'POST', body: JSON.stringify(body)
-      });
-      state.user = user;
-      state.guest = false;
-      await enterApp();
-    } catch (err) {
-      $('authErr').textContent = err.message;
-    } finally {
-      btn.disabled = false;
+    const moodGreetings = {
+        red: "I can sense you're feeling some intense emotions right now. That's completely okay. Would you like to talk about what's going on?",
+        yellow: "It's wonderful to hear you're feeling energized and positive! What's bringing you joy today?",
+        blue: "I hear you're going through a tough time with low energy. I'm here to listen. What's been weighing on you?",
+        green: "It's great that you're feeling calm and at peace. How can I support you today?"
+    };
+    const moodColors = {
+        red: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)',
+        yellow: 'linear-gradient(135deg, #ffd93d 0%, #f9ca24 100%)',
+        blue: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        green: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+    };
+
+    function showError(msg) {
+        errorMessage.textContent = msg;
+        errorMessage.classList.add('show');
     }
-  };
 
-  $('guestBtn').onclick = () => {
-    state.user = { id: 'guest_' + Math.random().toString(36).slice(2, 10), name: 'Guest' };
-    state.guest = true;
-    enterApp();
-  };
+    function toggleAuth() {
+        isSignup = !isSignup;
+        errorMessage.classList.remove('show');
 
-  $('logout').onclick = () => {
-    try { localStorage.removeItem('margin_user'); localStorage.removeItem('margin_conv'); } catch (_) {}
-    state.user = null;
-    state.conversationId = null;
-    state.history = [];
-    $('app').hidden = true;
-    $('auth').hidden = false;
-    $('password').value = '';
-  };
-
-  $('newChat').onclick = () => {
-    state.conversationId = null;
-    state.history = [];
-    save();
-    renderAll();
-  };
-
-  async function enterApp() {
-    $('auth').hidden = true;
-    $('app').hidden = false;
-    $('whoName').textContent = state.user.name || state.user.email || '';
-    $('guestNote').hidden = !state.guest;
-    state.history = [];
-
-    if (!state.guest) {
-      try {
-        const msgs = await api('/api/messages?userId=' + encodeURIComponent(state.user.id));
-        if (Array.isArray(msgs) && msgs.length) {
-          state.history = msgs.map(m => ({ role: m.role, text: m.text }));
-          const last = msgs[msgs.length - 1];
-          state.conversationId = last.conversationId || state.conversationId;
+        if (isSignup) {
+            authTitle.textContent = "Create Account";
+            authSubtitle.textContent = "Sign up to start your therapy journey";
+            authBtn.textContent = "Sign Up";
+            nameGroup.style.display = "block";
+            toggleLink.innerHTML = 'Already have an account? <span onclick="toggleAuth()">Sign in</span>';
+        } else {
+            authTitle.textContent = "Welcome Back";
+            authSubtitle.textContent = "Sign in to continue to your therapy sessions";
+            authBtn.textContent = "Sign In";
+            nameGroup.style.display = "none";
+            toggleLink.innerHTML = 'Don\'t have an account? <span onclick="toggleAuth()">Sign up</span>';
         }
-      } catch (_) {}
-      save();
-    }
-    renderAll();
-    $('input').focus();
-  }
-
-  function emptyEl() {
-    const el = document.createElement('div');
-    el.className = 'empty';
-    el.innerHTML =
-      '<svg class="mascot"><use href="#critter"/></svg>' +
-      '<h2>Hi! What are we working on?</h2>' +
-      '<p>Questions, drafts, code, plans. Doodle away.</p>';
-    return el;
-  }
-
-  function renderAll() {
-    const log = $('log');
-    log.innerHTML = '';
-    if (!state.history.length) {
-      log.appendChild(emptyEl());
-      return;
-    }
-    state.history.forEach(m => log.appendChild(msgEl(m.role, m.text)));
-    scrollDown();
-  }
-
-  function msgEl(role, text, pending) {
-    const el = document.createElement('div');
-    el.className = 'msg ' + role;
-
-    const who = document.createElement('div');
-    who.className = 'who';
-    who.textContent = role === 'user' ? 'you' : 'margin';
-
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble sketch';
-    const body = document.createElement('div');
-    body.className = 'body';
-
-    if (pending) {
-      body.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-    } else {
-      body.textContent = text;
     }
 
-    bubble.appendChild(body);
-    el.append(who, bubble);
-    return el;
-  }
-
-  function scrollDown() {
-    const s = $('scroll');
-    s.scrollTop = s.scrollHeight;
-  }
-
-  async function send() {
-    const input = $('input');
-    const text = input.value.trim();
-    if (!text || state.busy) return;
-
-    state.busy = true;
-    $('send').disabled = true;
-    input.value = '';
-    autosize();
-
-    if (!state.history.length) $('log').innerHTML = '';
-    state.history.push({ role: 'user', text });
-    $('log').appendChild(msgEl('user', text));
-    const pending = msgEl('assistant', '', true);
-    $('log').appendChild(pending);
-    scrollDown();
-
-    try {
-      const data = await api('/api/therapy', {
-        method: 'POST',
-        body: JSON.stringify({
-          message: text,
-          userId: state.user.id,
-          conversationId: state.conversationId,
-          guest: state.guest,
-          history: state.guest ? state.history.slice(0, -1) : undefined
-        })
-      });
-      state.conversationId = data.conversationId;
-      state.history.push({ role: 'assistant', text: data.response });
-      pending.replaceWith(msgEl('assistant', data.response));
-      save();
-    } catch (err) {
-      const failed = msgEl('assistant', 'Oops, that went sideways: ' + err.message);
-      failed.classList.add('failed');
-      pending.replaceWith(failed);
-    } finally {
-      state.busy = false;
-      $('send').disabled = false;
-      scrollDown();
-      input.focus();
+    // ✅ Guest mode (no Mongo endpoints)
+    function continueAsGuest() {
+        currentUser = {
+            id: "guest_" + Date.now(),
+            email: "guest@demo.local",
+            name: "Guest",
+            guest: true
+        };
+        // NOTE: keeping this is fine even without auto-login
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        authContainer.style.display = 'none';
+        moodSelector.style.display = 'block';
     }
-  }
 
-  $('composer').onsubmit = e => { e.preventDefault(); send(); };
-  $('input').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
-  });
-  function autosize() {
-    const t = $('input');
-    t.style.height = 'auto';
-    t.style.height = Math.min(t.scrollHeight, 180) + 'px';
-  }
-  $('input').addEventListener('input', autosize);
+    async function handleAuth(event) {
+        event.preventDefault();
+        errorMessage.classList.remove('show');
 
-  (function init() {
-    setMode(false);
-    try {
-      const u = JSON.parse(localStorage.getItem('margin_user') || 'null');
-      if (u && u.id) {
-        state.user = u;
-        state.conversationId = localStorage.getItem('margin_conv') || null;
-        enterApp();
-      }
-    } catch (_) {}
-  })();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const name = document.getElementById('name').value;
+
+        authBtn.disabled = true;
+        authBtn.textContent = isSignup ? 'Signing up...' : 'Signing in...';
+
+        try {
+            const url = isSignup ? `${API_URL}/api/signup` : `${API_URL}/api/login`;
+            const body = isSignup ? { email, password, name } : { email, password };
+
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body)
+            });
+
+            // ✅ if server returns HTML, don't crash on res.json()
+            const ct = res.headers.get("content-type") || "";
+            let data;
+
+            if (ct.includes("application/json")) {
+                data = await res.json();
+            } else {
+                const text = await res.text();
+                throw new Error(
+                    `Server returned HTML instead of JSON. URL=${url}\nFirst chars: ${text.slice(0, 120)}`
+                );
+            }
+
+            if (!res.ok || data.error) throw new Error(data.error || "Auth failed");
+
+            currentUser = data;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            authContainer.style.display = 'none';
+
+            // Load saved messages from Mongo (only for real users)
+            const messagesRes = await fetch(`${API_URL}/api/messages?userId=${encodeURIComponent(currentUser.id)}`);
+
+            // ✅ SAFE JSON PARSE again
+            const rawMsgs = await messagesRes.text();
+            let messagesData;
+            try {
+                messagesData = JSON.parse(rawMsgs);
+            } catch {
+                throw new Error(
+                    "Messages endpoint did not return JSON.\n" +
+                    "First chars: " + rawMsgs.slice(0, 80)
+                );
+            }
+
+            if (Array.isArray(messagesData) && messagesData.length > 0) {
+                conversationId = messagesData[messagesData.length - 1].conversationId;
+                chatContainer.classList.add('active');
+                userInfo.textContent = `Logged in as: ${currentUser.email}`;
+                messagesData.forEach(msg => addMessage(msg.text, msg.role === 'user'));
+            } else {
+                moodSelector.style.display = 'block';
+            }
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            authBtn.disabled = false;
+            authBtn.textContent = isSignup ? "Sign Up" : "Sign In";
+        }
+    }
+
+    function selectMood(mood) {
+        conversationId = `conv_${currentUser.id}_${Date.now()}`;
+        moodSelector.style.display = 'none';
+        chatContainer.classList.add('active');
+        moodIndicator.style.background = moodColors[mood];
+        userInfo.textContent = currentUser.guest
+            ? `Guest session`
+            : `Logged in as: ${currentUser.email}`;
+
+        addMessage(moodGreetings[mood], false);
+    }
+
+    function addMessage(text, isUser) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.textContent = text;
+        msgDiv.appendChild(bubble);
+        chatArea.appendChild(msgDiv);
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const message = promptInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, true);
+        promptInput.value = '';
+        sendBtn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_URL}/api/therapy`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    userId: currentUser.id,
+                    conversationId,
+                    message,
+                    guest: !!currentUser.guest
+                })
+            });
+
+            // ✅ SAFE JSON PARSE (prevents Unexpected token '<')
+            const raw = await res.text();
+            let data;
+            try {
+                data = JSON.parse(raw);
+            } catch {
+                throw new Error(
+                    "Therapy endpoint returned HTML instead of JSON.\n" +
+                    "API_URL might be wrong or server is down.\n" +
+                    "First chars: " + raw.slice(0, 80)
+                );
+            }
+
+            if (!res.ok) throw new Error(data.error || "Request failed");
+
+            addMessage(data.response || "No response.", false);
+            conversationId = data.conversationId || conversationId;
+        } catch (err) {
+            addMessage(`Sorry, something went wrong: ${err.message}`, false);
+            console.error(err);
+        } finally {
+            sendBtn.disabled = false;
+        }
+    }
+
+    function handleLogout() {
+        // You asked to remove auto-login logic, so logout just resets state cleanly.
+        localStorage.removeItem('currentUser');
+        location.reload();
+    }
+
+    // Enter key to send message
+    promptInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
 </script>
 </body>
 </html>

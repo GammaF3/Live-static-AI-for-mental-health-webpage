@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Margin</title>
+<title>Pitgo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -47,13 +47,6 @@
     transition: box-shadow .12s;
   }
 
-  .mascot { display: block; }
-  .mascot .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
-  @keyframes blink {
-    0%, 94%, 100% { transform: scaleY(1); }
-    97% { transform: scaleY(0.1); }
-  }
-
   #auth {
     min-height: 100%;
     display: grid;
@@ -69,7 +62,6 @@
     padding: 30px 30px 24px;
     transform: rotate(-0.8deg);
   }
-  .auth-box .mascot { width: 84px; margin: -64px auto 6px; }
   .auth-box h1 {
     font-family: var(--head);
     font-weight: 400;
@@ -134,7 +126,6 @@
     background: var(--yellow);
   }
   header .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 30px; }
-  header .brand .mascot { width: 40px; }
   header .who { display: flex; gap: 20px; align-items: center; font-size: 18px; }
 
   #scroll {
@@ -154,7 +145,6 @@
   #log { max-width: 700px; margin: 0 auto; padding: 32px 24px 28px; }
 
   .empty { text-align: center; padding-top: 6vh; }
-  .empty .mascot { width: 130px; margin: 0 auto 8px; }
   .empty h2 { font-family: var(--head); font-weight: 400; font-size: 38px; line-height: 1.1; }
   .empty p { color: var(--ink-soft); margin-top: 6px; }
 
@@ -232,21 +222,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
     </filter>
-    <symbol id="critter" viewBox="0 0 120 120">
-      <path d="M22 70c-4-30 16-52 40-52s46 18 40 50c-3 22-18 34-40 34S25 92 22 70z" fill="#ffd96b" stroke="#2b2622" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M40 22c-4-9-2-15 4-17M70 19c2-9 8-13 14-11" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse class="eye" cx="46" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <ellipse class="eye" cx="78" cy="62" rx="5" ry="7" fill="#2b2622"/>
-      <path d="M50 82c6 7 18 7 24 0" fill="none" stroke="#2b2622" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="34" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-      <ellipse cx="92" cy="78" rx="6" ry="4" fill="#ff9eb0" opacity=".8"/>
-    </symbol>
   </defs>
 </svg>
 
 <main id="auth">
   <div class="auth-box sketch">
-    <svg class="mascot"><use href="#critter"/></svg>
     <h1>Pitgo</h1>
     <p class="sub">your scribbly little assistant</p>
 
@@ -272,7 +252,7 @@
 
 <div id="app" hidden>
   <header>
-    <span class="brand"><svg class="mascot"><use href="#critter"/></svg>Margin</span>
+    <span class="brand">Pitgo</span>
     <span class="who">
       <span id="whoName"></span>
       <button class="link" id="newChat" type="button">New page</button>
@@ -312,8 +292,8 @@
 
   function save() {
     try {
-      localStorage.setItem('margin_user', JSON.stringify(state.user));
-      localStorage.setItem('margin_conv', state.conversationId || '');
+      localStorage.setItem('pitgo_user', JSON.stringify(state.user));
+      localStorage.setItem('pitgo_conv', state.conversationId || '');
     } catch (_) {}
   }
 
@@ -355,7 +335,7 @@
   };
 
   $('logout').onclick = () => {
-    try { localStorage.removeItem('margin_user'); localStorage.removeItem('margin_conv'); } catch (_) {}
+    try { localStorage.removeItem('pitgo_user'); localStorage.removeItem('pitgo_conv'); } catch (_) {}
     state.user = null;
     state.conversationId = null;
     state.history = [];
@@ -397,7 +377,6 @@
     const el = document.createElement('div');
     el.className = 'empty';
     el.innerHTML =
-      '<svg class="mascot"><use href="#critter"/></svg>' +
       '<h2>Hi! What are we working on?</h2>' +
       '<p>Questions, drafts, code, plans. Doodle away.</p>';
     return el;
@@ -420,7 +399,7 @@
 
     const who = document.createElement('div');
     who.className = 'who';
-    who.textContent = role === 'user' ? 'you' : 'margin';
+    who.textContent = role === 'user' ? 'you' : 'pitgo';
 
     const bubble = document.createElement('div');
     bubble.className = 'bubble sketch';
@@ -501,10 +480,10 @@
   (function init() {
     setMode(false);
     try {
-      const u = JSON.parse(localStorage.getItem('margin_user') || 'null');
+      const u = JSON.parse(localStorage.getItem('pitgo_user') || 'null');
       if (u && u.id) {
         state.user = u;
-        state.conversationId = localStorage.getItem('margin_conv') || null;
+        state.conversationId = localStorage.getItem('pitgo_conv') || null;
         enterApp();
       }
     } catch (_) {}
